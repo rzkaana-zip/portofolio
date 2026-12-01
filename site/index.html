@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rizka Ana Nur Hanizah — Informatics Engineering student: developer, data analyst, and digital marketer.">
+<title>Rizka Ana — builds things, reads data, sells ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">~/rizka<span class="cursor">_</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#about">about</a><a href="#projects">projects</a><a href="#experience">log</a><a href="#skills">stack</a>
+    <a class="nav-contact" href="#contact">say hello ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero wrap" id="home">
+  <div class="hero-copy">
+    <p class="whoami"><span class="dot"></span>$ whoami <b>→ Rizka Ana Nur Hanizah</b></p>
+    <h1><span class="hl">builds</span> things.<br>reads <span class="ul">data</span>.<br>sells <span class="bx">ideas.</span></h1>
+    <p class="lead">Informatics Engineering student working across software development, data analytics, UI/UX, and digital marketing. Open to internships and opportunities.</p>
+    <div class="cta"><a class="btn" href="#projects">see the work ↓</a><a class="btn ghost" href="#contact">say hello ↗</a></div>
+  </div>
+  <div class="hero-side">
+    <div class="id-card">
+      <div class="win-bar"><i></i><i></i><i></i><span>rizka.png</span></div>
+      <div class="photo-box">
+        <img class="hero-photo" src="assets/fotorizka.png" alt="Rizka Ana Nur Hanizah" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+        <span class="mono">RA</span>
+      </div>
+      <div class="id-foot"><b>RIZKA ANA</b><span>dev · data · marketing</span></div>
+    </div>
+    <span class="sticker s1">{ developer }</span>
+    <span class="sticker s2">SELECT insights;</span>
+    <span class="sticker s3">#SEO #content</span>
+  </div>
+</section>
+
+<section class="kpis wrap" aria-label="At a glance">
+  <div><b>14</b><span>projects &amp; experiences</span></div>
+  <div><b>51</b><span>people led in PARAMORA 4.0</span></div>
+  <div><b>400+</b><span>event participants</span></div>
+  <div><b>2</b><span>semesters as teaching assistant</span></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>DEVELOPER ✦ DATA ANALYST ✦ UI/UX ✦ DIGITAL MARKETING ✦ CONTENT ✦ SEO ✦ DASHBOARDS ✦ 3D ✦ DEVELOPER ✦ DATA ANALYST ✦ UI/UX ✦ DIGITAL MARKETING ✦ CONTENT ✦ SEO ✦ DASHBOARDS ✦ 3D ✦ </span>
+  <span>DEVELOPER ✦ DATA ANALYST ✦ UI/UX ✦ DIGITAL MARKETING ✦ CONTENT ✦ SEO ✦ DASHBOARDS ✦ 3D ✦ DEVELOPER ✦ DATA ANALYST ✦ UI/UX ✦ DIGITAL MARKETING ✦ CONTENT ✦ SEO ✦ DASHBOARDS ✦ 3D ✦ </span>
+</div></div>
+
+<section class="wrap about" id="about">
+  <h2 class="sec"><span>01</span> about<em>.md</em></h2>
+  <div class="readme">
+    <div class="win-bar"><i></i><i></i><i></i><span>README.md</span></div>
+    <div class="readme-body">
+      <p class="big"># Curious about how things work.</p>
+      <p>I'm an Informatics Engineering student at Universitas Paramadina with a background in Software Engineering.</p>
+      <p>I enjoy exploring how technology can solve real-world problems — from building web applications and analyzing data to designing user-centered digital experiences and promoting them. I like learning across disciplines, collaborating with people, and turning complex ideas into something useful and easy to understand.</p>
+      <dl>
+        <dt>education</dt><dd>Universitas Paramadina — Informatics Engineering, 2024–present</dd>
+        <dt>background</dt><dd>SMK Telekomunikasi Tunas Harapan — Software Engineering</dd>
+        <dt>training</dt><dd>TripleTen — Data Analyst Bootcamp</dd>
+        <dt>based_in</dt><dd>Indonesia</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2 class="sec"><span>02</span> projects<em>/</em></h2>
+    <div class="query"><code id="queryLine">SELECT * FROM projects;</code><span id="queryCount">-- 14 rows</span></div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter active" data-filter="all">all <span>14</span></button>
+      <button class="filter" data-filter="development">development</button>
+      <button class="filter" data-filter="data">data</button>
+      <button class="filter" data-filter="design">ui/ux &amp; design</button>
+      <button class="filter" data-filter="threed">3d</button>
+      <button class="filter" data-filter="marketing">marketing</button>
+      <button class="filter" data-filter="leadership">leadership &amp; teaching</button>
+    </div>
+    <div class="project-grid" id="projectGrid"></div>
+  </div>
+</section>
+
+<section class="wrap exp" id="experience">
+  <h2 class="sec"><span>03</span> git log<em> --career</em></h2>
+  <ol class="gitlog">
+    <li><code>a7f3c21</code><time>SEP 2026</time><div><h3>Ketua Pelaksana — PARAMORA 4.0</h3><p>Universitas Paramadina</p><small>Led a 51-member committee for the “Mosaic of Radiance” student orientation with 400+ participants.</small></div><span class="tagk lead">leadership</span></li>
+    <li><code>9d02be4</code><time>SEP 2025 — NOW</time><div><h3>Programming Algorithms Practicum Teaching Assistant</h3><p>Universitas Paramadina</p><small>Two semesters (12 and 17 students). Assisted students with C++ and Python fundamentals, exercises, and assignment evaluation.</small></div><span class="tagk teach">teaching</span></li>
+    <li><code>5be81f0</code><time>2024 — NOW</time><div><h3>Informatics Engineering Student</h3><p>Universitas Paramadina</p><small>Studying software development, systems, and computing fundamentals.</small></div><span class="tagk edu">education</span></li>
+    <li><code>c40d9a7</code><time>NOV 2023 — JUL 2024</time><div><h3>Data Analyst Bootcamp</h3><p>TripleTen Indonesia</p><small>Practiced Python, SQL, Tableau, data pipelines, machine learning fundamentals, and A/B testing.</small></div><span class="tagk train">training</span></li>
+    <li><code>2e6b7d3</code><time>JAN — JUL 2022</time><div><h3>Digital Marketing Intern</h3><p>Goshi</p><small>Supported content publishing, copywriting, keyword research, and customer analysis.</small></div><span class="tagk work">work</span></li>
+    <li><code>0f19a8c</code><time>2020 — 2023</time><div><h3>Software Engineering</h3><p>SMK Telekomunikasi Tunas Harapan</p><small>Final average grade: 88.25</small></div><span class="tagk edu">education</span></li>
+  </ol>
+</section>
+
+<section class="stack" id="skills">
+  <div class="wrap">
+    <h2 class="sec"><span>04</span> package<em>.json</em></h2>
+<pre class="pkg"><span class="p">{</span>
+  <span class="k">"name"</span>: <span class="s">"rizka-ana"</span>,
+  <span class="k">"dependencies"</span>: <span class="p">{</span>
+    <span class="k">"programming"</span>: [<span class="s">"Python"</span>, <span class="s">"JavaScript"</span>, <span class="s">"C++"</span>, <span class="s">"PHP"</span>],
+    <span class="k">"databases"</span>: [<span class="s">"SQL"</span>, <span class="s">"MySQL"</span>, <span class="s">"MongoDB"</span>],
+    <span class="k">"web"</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"Laravel"</span>, <span class="s">"Node.js"</span>, <span class="s">"Express.js"</span>],
+    <span class="k">"data_analytics"</span>: [<span class="s">"Pandas"</span>, <span class="s">"Tableau"</span>, <span class="s">"Jupyter Notebook"</span>, <span class="s">"Data Pipelines"</span>, <span class="s">"A/B Testing"</span>, <span class="s">"ML Fundamentals"</span>],
+    <span class="k">"design"</span>: [<span class="s">"Figma"</span>, <span class="s">"Canva"</span>, <span class="s">"Wireframing"</span>, <span class="s">"Prototyping"</span>, <span class="s">"Blender"</span>],
+    <span class="k">"marketing"</span>: [<span class="s">"SEO"</span>, <span class="s">"Copywriting"</span>, <span class="s">"Content Planning"</span>, <span class="s">"Social Media"</span>],
+    <span class="k">"soft_skills"</span>: [<span class="s">"Analytical Thinking"</span>, <span class="s">"Communication"</span>, <span class="s">"Teamwork"</span>, <span class="s">"Problem-Solving"</span>, <span class="s">"Project Coordination"</span>]
+  <span class="p">}</span>,
+  <span class="k">"certifications"</span>: [<span class="s">"BNSP Junior Web Developer"</span>, <span class="s">"BNSP Digital Marketing"</span>, <span class="s">"BNSP Operator Komputer Muda"</span>],
+  <span class="k">"languages"</span>: [<span class="s">"Indonesian (Native)"</span>, <span class="s">"English (Intermediate)"</span>, <span class="s">"Japanese (Beginner)"</span>]
+<span class="p">}</span></pre>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="sec light"><span>05</span> contact<em>.sh</em></h2>
+    <p class="cbig">Got a project, a dataset, or a campaign?<br><span class="hl">Let's talk.</span></p>
+    <a class="btn big" href="mailto:rizkaananurh@gmail.com">say hello ↗</a>
+    <div class="term">
+      <div class="win-bar"><i></i><i></i><i></i><span>zsh — contact</span></div>
+      <div class="term-body">
+        <p class="cmd">$ ./say-hello --channel=all</p>
+        <a href="mailto:rizkaananurh@gmail.com"><b>email</b><span>rizkaananurh@gmail.com</span><i>↗</i></a>
+        <a href="https://www.linkedin.com/in/rzkaana" target="_blank" rel="noopener"><b>linkedin</b><span>in/rzkaana</span><i>↗</i></a>
+        <a href="https://www.instagram.com/rzkaana" target="_blank" rel="noopener"><b>instagram</b><span>@rzkaana</span><i>↗</i></a>
+        <a href="https://github.com/rzkaana-zip" target="_blank" rel="noopener"><b>github</b><span>rzkaana-zip</span><i>↗</i></a>
+        <p class="cmd">$ <span class="cursor">_</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>made by love ♥</span><small>© 2026 Rizka Ana Nur Hanizah</small><a href="#home">back to top ↑</a></footer>
+
+<div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" aria-label="Close project details" data-close>×</button>
+    <p class="eyebrow" id="modalType">PROJECT DETAILS</p>
+    <h2 id="modalTitle">Project title</h2>
+    <p id="modalDescription"></p>
+    <h3>My contributions</h3>
+    <ul id="modalTasks"></ul>
+    <p class="modal-tools" id="modalTools"></p>
+    <a class="modal-external" id="modalExternal" href="#" target="_blank" rel="noopener" hidden>Open project ↗</a>
+    <p class="gallery-hint" id="modalGalleryHint"></p>
+    <div class="modal-gallery" id="modalGallery"></div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-top"><span id="lbCount"></span><span id="lbCap"></span><span class="lb-tip">click image to zoom</span><button class="lb-close" aria-label="Close image viewer">×</button></div>
+  <button class="lb-nav lb-prev" aria-label="Previous image">‹</button>
+  <div class="lb-stage"><img alt=""></div>
+  <button class="lb-nav lb-next" aria-label="Next image">›</button>
+</div>
+<script src="photohunt-images.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
