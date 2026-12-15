@@ -185,20 +185,52 @@ document.addEventListener("keydown", e => {
   } else if (e.key === "Escape") closeModal();
 });
 
-/* ---------- Filter, menu, smooth scroll ---------- */
+/* ---------- Filter + pagination (6 cards per screen) ---------- */
+const PER = 6;
+let page = 0, currentFilter = "all";
+const allCards = [...grid.querySelectorAll(".project-card")];
+function applyView() {
+  const list = allCards.filter(c => currentFilter === "all" || c.dataset.category.split(" ").includes(currentFilter));
+  const pages = Math.max(1, Math.ceil(list.length / PER));
+  page = Math.min(page, pages - 1);
+  allCards.forEach(c => { c.hidden = true; });
+  list.slice(page * PER, page * PER + PER).forEach(c => { c.hidden = false; });
+  const where = currentFilter === "all" ? "" : ` WHERE category = '${currentFilter}'`;
+  document.getElementById("queryLine").textContent = `SELECT * FROM projects${where} LIMIT ${PER} OFFSET ${page * PER};`;
+  const from = list.length ? page * PER + 1 : 0, to = Math.min(list.length, page * PER + PER);
+  document.getElementById("queryCount").textContent = `-- rows ${from}-${to} of ${list.length}`;
+  document.getElementById("pgInfo").textContent = `page ${page + 1} / ${pages}`;
+  document.getElementById("pgPrev").disabled = page === 0;
+  document.getElementById("pgNext").disabled = page >= pages - 1;
+  document.querySelector(".pager").classList.toggle("single", pages === 1);
+}
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
     button.classList.add("active");
-    const filter = button.dataset.filter;
-    document.querySelectorAll(".project-card").forEach(card => {
-      card.hidden = filter !== "all" && !card.dataset.category.split(" ").includes(filter);
-    });
-    const n = document.querySelectorAll(".project-card:not([hidden])").length;
-    document.getElementById("queryLine").textContent = filter === "all" ? "SELECT * FROM projects;" : `SELECT * FROM projects WHERE category = '${filter}';`;
-    document.getElementById("queryCount").textContent = `-- ${n} rows`;
+    currentFilter = button.dataset.filter; page = 0; applyView();
   });
 });
+document.getElementById("pgPrev").addEventListener("click", () => { page--; applyView(); });
+document.getElementById("pgNext").addEventListener("click", () => { page++; applyView(); });
+applyView();
+
+/* ---------- Ticker dividers between sections ---------- */
+const WORDS = "DEVELOPER ✦ DATA ANALYST ✦ UI/UX ✦ DIGITAL MARKETING ✦ CONTENT ✦ SEO ✦ DASHBOARDS ✦ 3D ✦ ".repeat(3);
+const TICK_COLORS = ["var(--hl)", "var(--cyan)", "var(--acc)", "var(--paper)", "var(--hl)"];
+document.querySelectorAll(".ticker").forEach((t, i) => {
+  t.style.color = TICK_COLORS[i % TICK_COLORS.length];
+  t.innerHTML = `<div class="ticker-track" style="animation-direction:${i % 2 ? "reverse" : "normal"}"><span>${WORDS}</span><span>${WORDS}</span></div>`;
+});
+
+/* ---------- Scroll animations (career section) ---------- */
+document.querySelectorAll(".gitlog li").forEach((li, i) => li.style.setProperty("--d", `${i * 0.1}s`));
+const revealEls = document.querySelectorAll(".reveal, .pop-title, .gitlog");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.2 });
+  revealEls.forEach(el => io.observe(el));
+} else revealEls.forEach(el => el.classList.add("in"));
+
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 menuToggle.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuToggle.setAttribute("aria-expanded", String(o)); });
